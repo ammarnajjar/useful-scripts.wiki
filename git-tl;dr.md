@@ -1,0 +1,49 @@
+## Few git related commands I use regularly:
+
+- get current branch name:
+
+  ```bash
+  git rev-parse --abbrev-ref HEAD
+  ```
+
+- fetch, delete local branches which does not exist on remote, reset to the matching remote branch:
+
+  ```bash
+  git fetch --prune && git reset --hard origin/$(git rev-parse --abbrev-ref HEAD)
+  ```
+
+- git pretty logs:
+
+  ```bash
+  log --graph --decorate --pretty=oneline --abbrev-commit --all
+  ```
+
+- show names of changed files (works with `git show` as well):
+
+  ```bash
+  git log --name-only
+  ```
+
+- show names and status of changed files (works with `git show` as well):
+
+  ```bash
+  git log --name-status
+  ```
+
+- alias to switch to the first branch matched by name (grep-checkout):
+
+  ```bash
+  git config --global alias.gco '!sh -c "git branch -a | grep -v remotes | grep -e $1 | xargs git checkout"'
+  ```
+
+- Open last commited files:
+
+  ```bash
+  git diff-tree --name-only --no-commit-id -r HEAD | xargs vim -p
+  ```
+
+- Create patch from diff:
+
+  ```bash
+  git diff HEAD^ > my.patch
+  ```
