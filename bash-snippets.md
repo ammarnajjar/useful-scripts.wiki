@@ -46,3 +46,8 @@
   function bk() {
      cp -a "$1" "$1_$(date +%Y%m%d_%H%M%S)"
   }
+
+- check exit code:
+  ```bash
+  echo $?
+  ```
