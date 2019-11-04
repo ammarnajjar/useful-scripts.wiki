@@ -36,14 +36,18 @@
   git config --global alias.gco '!sh -c "git branch -a | grep -v remotes | grep -e $1 | xargs git checkout"'
   ```
 
-- Open last commited files:
+- open last commited files:
 
   ```bash
   git diff-tree --name-only --no-commit-id -r HEAD | xargs vim -p
   ```
 
-- Create patch from diff:
+- create patch from diff:
 
   ```bash
   git diff HEAD^ > my.patch
+  ```
+- merge dry-run (works for octopus merge):
+  ```bash
+  git merge --no-ff --no-commit [source-branchs] && echo $?; git merge --abort 2>/dev/null
   ```
