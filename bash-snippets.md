@@ -51,3 +51,9 @@
   ```bash
   echo $?
   ```
+
+- sync and replace (with `--delete`):
+  ```bash
+  rsync -azvhH --delete [source] [target]
+  rsync --archive --compress --verbose --human-readable --hard-links --delete [source] [target]
+  ```
