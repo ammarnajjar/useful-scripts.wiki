@@ -5,6 +5,11 @@
   ```bash
   git rev-parse --is-inside-work-tree
   ```
+  use in a script:
+
+  ```bash
+   if [ "$(git rev-parse --is-inside-work-tree 2>/dev/null)" == "true" ]; then echo "Git repo"; else echo "No Git repo"; fi
+  ```
 
 - get current branch name:
 
