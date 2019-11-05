@@ -17,6 +17,11 @@
   ```bash
   log --graph --decorate --pretty=oneline --abbrev-commit --all
   ```
+- show commits that changed a specific file:
+
+  ```bash
+  git log --follow [file-path]
+  ```
 
 - show names of changed files (works with `git show` as well):
 
@@ -28,6 +33,12 @@
 
   ```bash
   git log --name-status
+  ```
+
+- search a specific path history for differences whose patch text contains added/removed lines that match a regex:
+
+  ```bash
+  git log -G [regex-here] -- [path]
   ```
 
 - alias to switch to the first branch matched by name (grep-checkout):
