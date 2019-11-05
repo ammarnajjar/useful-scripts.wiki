@@ -1,5 +1,11 @@
 ## Few git related commands I use regularly:
 
+- check if in a git repo:
+
+  ```bash
+  git rev-parse --is-inside-work-tree
+  ```
+
 - get current branch name:
 
   ```bash
